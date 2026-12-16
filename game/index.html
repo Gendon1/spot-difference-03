@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Worlds Atlas 3D — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">
+    <div class="brand-orbs"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+    <div>
+      <h1>Twin Worlds Atlas <span class="badge3d">3D</span></h1>
+      <p>SPOT THE DIFFERENCE · 8 WORLDS · 80 DIFFERENCES</p>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat wide"><label>WORLD</label><strong id="stat-world">Harbor Dawn</strong></div>
+    <div class="stat found"><label>FOUND</label><strong id="stat-found">0 / 10</strong><small id="stat-left">10 left</small></div>
+    <div class="stat"><label>SCORE</label><strong id="stat-score">0</strong></div>
+    <div class="stat"><label>STREAK</label><strong id="stat-streak">x0</strong></div>
+    <div class="stat"><label>TIME</label><strong id="stat-time">0:00</strong></div>
+    <div class="stat"><label>HINTS</label><strong id="stat-hints">3</strong></div>
+  </div>
+</header>
+
+<nav id="atlas-strip" aria-label="Worlds"></nav>
+
+<main id="stage">
+  <section class="panel" id="panel-left">
+    <span class="panel-tag tag-left">LEFT WORLD</span>
+    <div class="gl-wrap" id="wrap-left"></div>
+    <div class="markers" id="markers-left"></div>
+  </section>
+  <div id="vs-badge">VS</div>
+  <section class="panel" id="panel-right">
+    <span class="panel-tag tag-right">RIGHT WORLD</span>
+    <div class="gl-wrap" id="wrap-right"></div>
+    <div class="markers" id="markers-right"></div>
+  </section>
+  <div id="toast" role="status"></div>
+  <div id="reticle" aria-hidden="true"></div>
+</main>
+
+<footer id="controls">
+  <button id="btn-hint" type="button">Hint <kbd>H</kbd></button>
+  <button id="btn-zoom" type="button">Zoom <kbd>M</kbd></button>
+  <button id="btn-atlas" type="button">Atlas <kbd>Esc</kbd></button>
+  <button id="btn-restart" type="button">Restart world</button>
+  <button id="btn-next" type="button">Next world <kbd>N</kbd></button>
+  <div class="campaign">
+    <div class="campaign-track"><div id="campaign-fill"></div></div>
+    <span id="campaign-text">Campaign 0 / 80 differences</span>
+  </div>
+</footer>
+<p id="help-line">Drag to orbit both worlds together · scroll to zoom · click a difference in either world · arrows + Enter for keyboard play</p>
+
+<div id="atlas-overlay" hidden>
+  <div class="atlas-card">
+    <h2>World Atlas</h2>
+    <p>Eight twin worlds in 3D, ten differences hiding in each. Pick a world to play.</p>
+    <div id="atlas-grid"></div>
+    <button id="btn-atlas-close" type="button">Back to the hunt</button>
+  </div>
+</div>
+
+<div id="complete-overlay" hidden>
+  <div class="complete-card">
+    <span class="complete-kicker">WORLD COMPLETE</span>
+    <h2 id="complete-title">Harbor Dawn cleared!</h2>
+    <p id="complete-lines"></p>
+    <div id="complete-stars"></div>
+    <div class="complete-buttons">
+      <button id="btn-complete-next" type="button">Next world</button>
+      <button id="btn-complete-atlas" type="button">Open atlas</button>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/worlds-coast.js"></script>
+<script src="src/worlds-land.js"></script>
+<script src="src/worlds-warm.js"></script>
+<script src="src/worlds-city.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
